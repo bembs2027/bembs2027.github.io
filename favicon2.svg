@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="well-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="50%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#0f172a" stroke="#2563eb" stroke-width="3.5" />
+  
+  <path d="M 11 18 C 13 38, 15 47, 21 47 C 27 47, 28 26, 32 26 C 36 26, 37 47, 43 47 C 49 47, 51 38, 53 18" fill="none" stroke="url(#well-stroke)" stroke-width="3.8" stroke-linecap="round" />
+  
+  <circle cx="21" cy="39" r="5.2" fill="#ffffff" stroke="#60a5fa" stroke-width="2" />
+  
+  <circle cx="43" cy="39" r="4.8" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="2.5 2.5" />
+</svg>
