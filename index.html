@@ -466,6 +466,69 @@
         font-size: 0.85rem;
       }
     }
+
+    /* Accordion / Dropdowns for Abstracts */
+    details.abstract-dropdown {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    details.abstract-dropdown[open] {
+      border-color: #bfdbfe;
+      box-shadow: var(--shadow-hover);
+    }
+    
+    details.abstract-dropdown summary {
+      padding: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: row;   /* Changed from column */
+      align-items: baseline; /* Keeps the text aligned properly */
+      flex-wrap: wrap;       /* Allows wrapping on tiny mobile screens */
+      gap: 0.5rem;          /* Adds a nice little space between the name and title */
+      list-style: none;
+    }
+    
+    details.abstract-dropdown summary::-webkit-details-marker {
+      display: none; /* Hides default arrow in Safari/Chrome */
+    }
+    
+    details.abstract-dropdown summary:hover {
+      background-color: #f8fafc;
+      border-radius: var(--radius);
+    }
+    
+    .talk-speaker {
+      font-size: 0.85rem;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      margin-bottom: 0rem;
+    }
+    
+    .talk-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: var(--primary);
+    }
+    
+    .abstract-content {
+      padding: 0 1.25rem 1.25rem 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      text-align: justify;
+      border-top: 1px solid var(--border);
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+    }
   </style>
 </head>
 <body>
@@ -479,7 +542,8 @@
       <ul class="nav-links">
         <li><a href="#scope">Scope</a></li>
         <li><a href="#speakers">Speakers</a></li>
-        <li><a href="#posters">Registration</a></li>
+        <li><a href="#registration">Registration</a></li>
+        <li><a href="#participants">Participants</a></li>
         <li><a href="#program">Program</a></li>
         <li><a href="#venue">Venue</a></li>
         <li><a href="#committee">Organizers</a></li>
@@ -577,6 +641,13 @@
           <div class="person-info">
             <h3>Giacomo Gradenigo</h3>
             <p>Università di Padova, Padova</p>
+          </div>
+        </div> 
+        <div class="person-card">
+          <div class="avatar-badge">GG</div>
+          <div class="person-info">
+            <h3>Guido Giachetti</h3>
+            <p>Institut Henri Poincaré, Paris</p>
           </div>
         </div>
         <div class="person-card">
@@ -679,8 +750,9 @@
         </div>
       </div>
     </section>
+
     <!-- Poster Contributions -->
-    <section id="posters">
+    <section id="registration">
       <div class="section-header">
         <span class="section-eyebrow">Contributions</span>
         <h2 class="section-title">Registration</h2>
@@ -692,9 +764,33 @@
         <p style="margin-bottom: 1rem; color: var(--text-muted); line-height: 1.7; text-align: justify;">
           Our schedule for oral presentations is currently full with invited speakers, but we warmly welcome participants to share their research through poster contributions. We encourage you to submit using the registration form a poster abstract of up to <strong>200 words</strong> describing the work you would like to present. Poster contributions related to the theme of the workshop are welcome. Abstracts will be reviewed, and selected participants will be contacted after the submission deadline.
         </p>
+        <!--
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSe5dhOBX3YwbIkBbM118TQ0NqCTRLtxiY7fGkDr7yTWzvGS7w/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           Registration form
         </a>
+        -->
+        <p style="margin-bottom: 0rem; color: var(--text-muted); line-height: 1.7; text-align: justify;">
+            <strong>Registration is now closed.</strong> Thank you for your interest.
+        </p>
+      </div>
+    </section>
+
+    <!-- Participants Section -->
+    <section id="participants">
+      <div class="section-header">
+        <span class="section-eyebrow">Attendees</span>
+        <h2 class="section-title">List of Participants</h2>
+      </div>
+      <div class="card">
+        <p style="color: var(--text-muted);">
+          <strong style="color: var(--primary);">Coming soon.</strong>
+        </p>
+      <!--  
+        <ul style="color: var(--text-main); padding-left: 1.5rem; line-height: 1.8;">
+          <li><strong>Participant Name</strong> &ndash; Institution, Country</li>
+          <li><strong>Participant Name</strong> &ndash; Institution, Country</li>
+        </ul>
+      -->
       </div>
     </section>
 
@@ -702,14 +798,88 @@
     <section id="program">
       <div class="section-header">
         <span class="section-eyebrow">Schedule</span>
-        <h2 class="section-title">Program Overview</h2>
+        <h2 class="section-title">Program</h2>
       </div>
       <div class="card">
         <p style="color: var(--text-muted);">
-          <strong style="color: var(--primary);">Program coming soon.</strong>
+          <strong style="color: var(--primary);">Coming soon.</strong>
         </p>
       </div>
     </section>
+
+
+
+
+    <template>
+    <!-- INVITED TALKS -->
+    <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.2rem;">Invited Talks</h3>
+    
+    <!-- This empty div is where the script will inject the talks -->
+    <div id="talks-container"></div>
+
+    <!-- 1. Load your talks data file -->
+    <script src="talks.js"></script>
+
+    <!-- 2. The Script that builds the HTML -->
+    <script>
+      const container = document.getElementById('talks-container');
+      
+      // Loop directly through the talksData variable from talks.js
+      talksData.forEach(talk => {
+        const details = document.createElement('details');
+        details.className = 'abstract-dropdown';
+        
+        details.innerHTML = `
+          <summary>
+            <span class="talk-speaker">${talk.name} &ndash;  </span>
+            <span class="talk-title">${talk.title}</span>
+          </summary>
+          <div class="abstract-content">
+            <p>${talk.abstract}</p>
+          </div>
+        `;
+        
+        container.appendChild(details);
+      });
+    </script>
+
+    <!-- POSTER PRESENTATIONS -->
+    <h3 style="margin-top: 2.5rem; margin-bottom: 1rem; color: var(--primary); font-size: 1.2rem;">Poster Presentations</h3>
+    
+    <!-- This empty div is where the script will inject the posters -->
+    <div id="posters-container"></div>
+
+    <!-- 1. Load your posters data file -->
+    <script src="posters.js"></script>
+
+    <!-- 2. The Script that builds the HTML for posters -->
+    <script>
+      const postersContainer = document.getElementById('posters-container');
+      
+      // Loop directly through the postersData variable from posters.js
+      postersData.forEach(poster => {
+        const details = document.createElement('details');
+        details.className = 'abstract-dropdown';
+        
+        details.innerHTML = `
+          <summary>
+            <span class="talk-speaker">${poster.name} &ndash; </span>
+            <span class="talk-title">${poster.title}</span>
+          </summary>
+          <div class="abstract-content">
+            <p>${poster.abstract}</p>
+          </div>
+        `;
+        
+        postersContainer.appendChild(details);
+      });
+    </script>
+      
+    </section>
+    </template>
+
+
+
 
     <!-- Venue & Logistics -->
     <section id="venue">
